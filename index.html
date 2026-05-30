@@ -3,11 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
-  <title>محول PDF إلى Word و Text | Smart Soft Technology</title>
-  <meta name="description" content="أداة مجانية لتحويل ملفات PDF إلى Word أو نص TXT بجودة عالية. سريع، آمن، ويعمل مباشرة في متصفحك بدون رفع الملفات إلى أي خادم.">
-  <meta name="keywords" content="تحويل PDF إلى Word, PDF to Word, PDF to TXT, محول PDF مجاني, استخراج النص من PDF, Smart Soft Technology">
-  <meta name="author" content="Smart Soft Technology">
-  <meta name="robots" content="index, follow">
+  <title>Smart Soft Technology | PDF Converter</title>
   <style>
     * {
       margin: 0;
@@ -23,7 +19,6 @@
       display: flex;
       flex-direction: column;
       min-height: 100vh;
-      direction: rtl;
     }
 
     :root {
@@ -43,14 +38,13 @@
     }
 
     header {
-      background: var(--deep-blue);
+      background: rgba(10, 17, 32, 0.9);
       border-bottom: 1px solid var(--border);
       padding: 1rem 2rem;
       position: sticky;
       top: 0;
       z-index: 10;
       backdrop-filter: blur(8px);
-      background: rgba(10, 17, 32, 0.9);
     }
 
     .nav-container {
@@ -73,10 +67,16 @@
       cursor: pointer;
     }
 
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+    }
+
     .nav-links {
       display: flex;
-      gap: 1.8rem;
-      flex-wrap: wrap;
+      gap: 1.5rem;
     }
 
     .nav-links a {
@@ -90,6 +90,18 @@
 
     .nav-links a:hover, .nav-links a.active-link {
       color: var(--accent);
+    }
+
+    /* صندوق اختيار اللغة */
+    .lang-selector {
+      background: var(--input-bg);
+      color: white;
+      border: 1px solid var(--border);
+      padding: 0.4rem 0.8rem;
+      border-radius: 0.5rem;
+      outline: none;
+      cursor: pointer;
+      font-size: 0.9rem;
     }
 
     main {
@@ -170,11 +182,13 @@
       flex: 1;
       font-weight: 600;
       color: white;
+      word-break: break-all;
     }
 
     .file-size {
       color: var(--text-secondary);
       font-size: 0.9rem;
+      white-space: nowrap;
     }
 
     .remove-file {
@@ -217,10 +231,6 @@
       border-color: var(--accent);
       background: #1a3a5c;
       box-shadow: 0 0 15px rgba(45, 126, 231, 0.3);
-    }
-
-    .format-btn:hover {
-      border-color: var(--accent);
     }
 
     .btn-convert {
@@ -268,7 +278,6 @@
       background: var(--accent);
       width: 0%;
       transition: width 0.3s;
-      border-radius: 1rem;
     }
 
     .progress-text {
@@ -290,13 +299,10 @@
       max-height: 300px;
       overflow-y: auto;
       white-space: pre-wrap;
-      font-family: 'Segoe UI', 'Tajawal', monospace;
       font-size: 0.95rem;
       line-height: 1.8;
       margin-bottom: 1rem;
       color: #cbd5e1;
-      direction: rtl;
-      text-align: right;
     }
 
     .btn-download {
@@ -326,6 +332,7 @@
       padding: 0.8rem 1.2rem;
       margin-top: 1rem;
       display: none;
+      word-break: break-all;
     }
 
     .seo-content {
@@ -351,7 +358,7 @@
 
     .legal-disclaimer {
       background: #1e293b;
-      border-right: 4px solid #f59e0b;
+      border-inline-start: 4px solid #f59e0b;
       padding: 1.2rem;
       border-radius: 0.8rem;
       margin-top: 1.8rem;
@@ -414,8 +421,9 @@
         flex-direction: column;
         align-items: flex-start;
       }
-      .format-selector {
-        flex-direction: column;
+      .nav-right {
+        width: 100%;
+        justify-content: space-between;
       }
     }
   </style>
@@ -424,13 +432,22 @@
   <header>
     <div class="nav-container">
       <div class="logo">Smart Soft Technology</div>
-      <nav class="nav-links">
-        <a id="navHome" class="active-link">الرئيسية</a>
-        <a id="navArticles">مقالات</a>
-        <a id="navPrivacy">سياسة الخصوصية</a>
-        <a id="navTerms">شروط الخدمة</a>
-        <a id="navContact">اتصل بنا</a>
-      </nav>
+      <div class="nav-right">
+        <nav class="nav-links">
+          <a id="navHome" class="active-link" data-i18n="navHome">الرئيسية</a>
+          <a id="navArticles" data-i18n="navArticles">مقالات</a>
+          <a id="navPrivacy" data-i18n="navPrivacy">سياسة الخصوصية</a>
+          <a id="navTerms" data-i18n="navTerms">شروط الخدمة</a>
+          <a id="navContact" data-i18n="navContact">اتصل بنا</a>
+        </nav>
+        <select class="lang-selector" id="langSelector">
+          <option value="ar">العربية</option>
+          <option value="en">English</option>
+          <option value="fr">Français</option>
+          <option value="es">Español</option>
+          <option value="de">Deutsch</option>
+        </select>
+      </div>
     </div>
   </header>
 
@@ -438,12 +455,12 @@
     <div id="mainContent">
       <section class="tool-section">
         <div class="card">
-          <h2 style="color: white; margin-bottom: 1.5rem; text-align: center;">📄 محول PDF إلى Word و TXT</h2>
+          <h2 id="toolTitle" style="color: white; margin-bottom: 1.5rem; text-align: center;" data-i18n="toolTitle">📄 محول PDF إلى Word و TXT</h2>
           
           <div class="upload-area" id="uploadArea">
             <div class="upload-icon">📁</div>
-            <div class="upload-text">اسحب وأفلت ملف PDF هنا</div>
-            <div class="upload-subtext">أو انقر للاختيار (الحد الأقصى 10 ميجابايت)</div>
+            <div class="upload-text" id="uploadText" data-i18n="uploadText">اسحب وأفلت ملف PDF هنا</div>
+            <div class="upload-subtext" id="uploadSubtext" data-i18n="uploadSubtext">أو انقر للاختيار (الحد الأقصى 10 ميجابايت)</div>
           </div>
           <input type="file" id="fileInput" accept=".pdf">
 
@@ -454,86 +471,39 @@
           </div>
 
           <div class="format-selector">
-            <button class="format-btn selected" data-format="docx">📝 Word (DOCX)</button>
-            <button class="format-btn" data-format="txt">📃 نص عادي (TXT)</button>
+            <button class="format-btn selected" data-format="docx" id="fmtDocx" data-i18n="fmtDocx">📝 Word (DOCX)</button>
+            <button class="format-btn" data-format="txt" id="fmtTxt" data-i18n="fmtTxt">📃 نص عادي (TXT)</button>
           </div>
 
-          <button class="btn-convert" id="convertBtn" disabled>🔄 تحويل الملف</button>
+          <button class="btn-convert" id="convertBtn" disabled data-i18n="convertBtn">🔄 تحويل الملف</button>
 
           <div class="progress-container" id="progressContainer">
             <div class="progress-bar">
               <div class="progress-fill" id="progressFill"></div>
             </div>
-            <div class="progress-text" id="progressText">جاري المعالجة...</div>
+            <div class="progress-text" id="progressText" data-i18n="progressText">جاري المعالجة...</div>
           </div>
 
           <div class="error-message" id="errorMsg"></div>
 
           <div class="result-area" id="resultArea">
-            <h3 style="color: white; margin-bottom: 1rem;">📋 معاينة النص المستخرج:</h3>
+            <h3 style="color: white; margin-bottom: 1rem;" id="previewTitle" data-i18n="previewTitle">📋 معاينة النص المستخرج:</h3>
             <div class="text-preview" id="textPreview"></div>
-            <button class="btn-download" id="downloadBtn">⬇️ تحميل الملف المحول</button>
+            <button class="btn-download" id="downloadBtn" data-i18n="downloadBtn">⬇️ تحميل الملف المحول</button>
           </div>
         </div>
       </section>
 
-      <section class="seo-content">
-        <h2>📘 كيف تعمل أداة تحويل PDF إلى Word و TXT؟</h2>
-        <p>أداتنا المتطورة تتيح لك تحويل ملفات PDF إلى مستندات Word قابلة للتعديل أو ملفات نصية TXT بكل سهولة. كل ما عليك فعله هو رفع ملف PDF، اختيار التنسيق المطلوب، والنقر على زر التحويل. تتم عملية التحويل بالكامل داخل متصفحك باستخدام تقنيات JavaScript المتقدمة، مما يعني أن ملفاتك لا تُرفع إلى أي خادم خارجي أبداً.</p>
-        
-        <h3>🔒 أمان وخصوصية كاملة</h3>
-        <p>نحن نضمن خصوصية ملفاتك بنسبة 100%. جميع عمليات المعالجة تتم محلياً على جهازك باستخدام مكتبة PDF.js و Docx.js. لا يتم إرسال بياناتك عبر الإنترنت، ولا نخزن أي محتوى. هذا يجعل أداتنا آمنة للاستخدام مع المستندات الحساسة والعقود والملفات الشخصية.</p>
-        
-        <h3>💡 مزايا الأداة</h3>
-        <p>• <strong>دقة عالية في استخراج النص:</strong> تحافظ على تنسيق النص العربي والإنجليزي بشكل ممتاز.<br>
-        • <strong>تحويل سريع:</strong> بفضل المعالجة المحلية، تحصل على النتائج في ثوانٍ.<br>
-        • <strong>خيارات متعددة:</strong> اختر بين Word للتحرير الكامل أو TXT للبساطة.<br>
-        • <strong>واجهة سهلة الاستخدام:</strong> تصميم بسيط يناسب جميع المستخدمين.</p>
-        
-        <h3>📋 الاستخدامات الشائعة</h3>
-        <p>يمكنك استخدام هذه الأداة لتحويل الكتب الإلكترونية، الأبحاث العلمية، التقارير، العقود، السير الذاتية، وأي مستند PDF إلى صيغة قابلة للتعديل. مثالية للطلاب، المحامين، الكتاب، وأي شخص يتعامل مع المستندات الرقمية.</p>
-
-        <div class="legal-disclaimer">
-          <strong>⚠️ إخلاء المسؤولية القانونية:</strong> هذه الأداة مجانية للاستخدام الشخصي والتعليمي. يتحمل المستخدم مسؤولية احترام حقوق الملكية الفكرية للمستندات التي يقوم بتحويلها. لا تتحمل Smart Soft Technology أي مسؤولية عن الاستخدام غير المشروع للمملفات المحولة. يرجى عدم تحويل مستندات محمية بحقوق الطبع والنشر دون إذن صاحبها.
-        </div>
-      </section>
+      <section class="seo-content" id="seoContent"></section>
     </div>
 
-    <div id="privacyPage" class="policy-page">
-      <h2>سياسة الخصوصية</h2>
-      <p><strong>آخر تحديث:</strong> 2026</p>
-      <p>في Smart Soft Technology، نلتزم بحماية خصوصيتك. توضح هذه السياسة كيفية تعاملنا مع المعلومات عند استخدامك لأداة تحويل PDF.</p>
-      <h3>ملفات تعريف الارتباط (Cookies)</h3>
-      <p>نستخدم ملفات تعريف ارتباط أساسية لعمل الموقع، وقد نستخدم خدمات مثل Google AdSense لعرض إعلانات مخصصة. يمكنك التحكم في تفضيلات الإعلانات من خلال <a href="https://adssettings.google.com" target="_blank" rel="noopener">إعدادات إعلانات Google</a>.</p>
-      <h3>البيانات التي نجمعها</h3>
-      <p>لا نقوم بجمع أي معلومات شخصية أو تحميل ملفاتك إلى خوادمنا. جميع عمليات تحويل PDF تتم محلياً في متصفحك. نماذج الاتصال تخزن البيانات التي تقدمها طواعية فقط للرد على استفساراتك.</p>
-    </div>
-
-    <div id="termsPage" class="policy-page">
-      <h2>شروط الخدمة</h2>
-      <p><strong>تاريخ السريان:</strong> 2026</p>
-      <p>باستخدامك لهذا الموقع، فإنك توافق على الشروط التالية. إذا كنت لا توافق، يرجى عدم استخدام الأداة.</p>
-      <h3>الاستخدام المسموح</h3>
-      <p>الأداة مخصصة للاستخدام الشخصي والتعليمي. يُمنع منعاً باتاً استخدامها لتحويل مستندات محمية بحقوق النشر دون إذن، أو لأي نشاط غير قانوني.</p>
-      <h3>حدود المسؤولية</h3>
-      <p>لا نضمن دقة التحويل بنسبة 100%، خاصة مع الملفات المعقدة أو الممسوحة ضوئياً. لا نتحمل مسؤولية أي فقدان للبيانات.</p>
-    </div>
-
-    <div id="contactPage" class="policy-page">
-      <h2>اتصل بنا</h2>
-      <p>لديك استفسار أو اقتراح؟ املأ النموذج أدناه وسنرد عليك في أقرب وقت.</p>
-      <form class="contact-form" id="contactForm">
-        <input type="text" id="contactName" placeholder="الاسم الكامل" required>
-        <input type="email" id="contactEmail" placeholder="البريد الإلكتروني" required>
-        <textarea id="contactMessage" rows="5" placeholder="اكتب رسالتك هنا..." required></textarea>
-        <button type="submit">إرسال الرسالة</button>
-      </form>
-      <p style="margin-top:1rem;">📧 أو راسلنا على: support@smartsofttechnology.com</p>
-    </div>
+    <div id="privacyPage" class="policy-page"></div>
+    <div id="termsPage" class="policy-page"></div>
+    <div id="contactPage" class="policy-page"></div>
   </main>
 
   <footer>
-    <p>© 2026 Smart Soft Technology — أداة تحويل PDF احترافية. جميع الحقوق محفوظة.</p>
+    <p id="footerText">© 2026 Smart Soft Technology — All Rights Reserved.</p>
   </footer>
 
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
@@ -544,6 +514,103 @@
     (function() {
       pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
 
+      // قاموس اللغات الخمس المتكاملة
+      const languages = {
+        ar: {
+          dir: 'rtl',
+          navHome: 'الرئيسية', navArticles: 'مقالات', navPrivacy: 'سياسة الخصوصية', navTerms: 'شروط الخدمة', navContact: 'اتصل بنا',
+          toolTitle: '📄 محول PDF إلى Word و TXT', uploadText: 'اسحب وأفلت ملف PDF هنا', uploadSubtext: 'أو انقر للاختيار (الحد الأقصى 10 ميجابايت)',
+          fmtDocx: '📝 Word (DOCX)', fmtTxt: '📃 نص عادي (TXT)', convertBtn: '🔄 تحويل الملف', progressText: 'جاري المعالجة...',
+          previewTitle: '📋 معاينة النص المستخرج:', downloadBtn: '⬇️ تحميل الملف المحول', footer: '© 2026 Smart Soft Technology — أداة تحويل PDF احترافية. جميع الحقوق محفوظة.',
+          errValid: 'يرجى اختيار ملف PDF صالح.', errSize: 'حجم الملف كبير جداً. الحد الأقصى هو 10 ميجابايت.', errNoText: 'لم يتم العثور على نص في هذا الملف.',
+          seo: `<h2>📘 كيف تعمل أداة تحويل PDF إلى Word و TXT؟</h2><p>تتم عملية التحويل بالكامل داخل متصفحك بشكل آمن ومحلي بنسبة 100% دون رفع ملفاتك لأي خادم.</p><h3>🔒 أمان وخصوصية كاملة</h3><p>نحن لا نطلع على ملفاتك الشخصية، المعالجة آمنة تماماً ومثالية للمستندات السرية والعقود.</p><div class="legal-disclaimer"><strong>⚠️ إخلاء المسؤولية:</strong> هذه الأداة مجانية للاستخدام الشخصي والتعليمي.</div>`,
+          privacy: `<h2>سياسة الخصوصية</h2><p>في Smart Soft Technology، نلتزم بحماية خصوصيتك. جميع عمليات معالجة وتحويل مستندات الـ PDF تتم محلياً وبشكل كامل داخل متصفحك الإلكتروني دون إرسالها إلى أي خادم خارجي.</p>`,
+          terms: `<h2>شروط الخدمة</h2><p>باستخدامك لهذه الأداة، فإنك توافق على عدم استخدامها في معالجة أي مستندات محمية بحقوق النشر دون إذن مسبق من المالك.</p>`,
+          contact: `<h2>اتصل بنا</h2><form class="contact-form" onsubmit="event.preventDefault(); alert('تم الإرسال!');"><input type="text" placeholder="الاسم الكامل" required><input type="email" placeholder="البريد الإلكتروني" required><textarea rows="4" placeholder="اكتب رسالتك هنا..." required></textarea><button type="submit">إرسال</button></form>`
+        },
+        en: {
+          dir: 'ltr',
+          navHome: 'Home', navArticles: 'Articles', navPrivacy: 'Privacy Policy', navTerms: 'Terms of Service', navContact: 'Contact Us',
+          toolTitle: '📄 PDF to Word & TXT Converter', uploadText: 'Drag & drop PDF file here', uploadSubtext: 'or click to browse (Max 10MB)',
+          fmtDocx: '📝 Word (DOCX)', fmtTxt: '📃 Plain Text (TXT)', convertBtn: '🔄 Convert File', progressText: 'Processing...',
+          previewTitle: '📋 Extracted Text Preview:', downloadBtn: '⬇️ Download Converted File', footer: '© 2026 Smart Soft Technology — Professional PDF Converter. All Rights Reserved.',
+          errValid: 'Please select a valid PDF file.', errSize: 'File is too large. Maximum size is 10MB.', errNoText: 'No readable text found in this file.',
+          seo: `<h2>📘 How does the PDF to Word & TXT tool work?</h2><p>The conversion process takes place entirely inside your browser securely and locally 100% without uploading files to any external server.</p><h3>🔒 Absolute Privacy</h3><p>We do not store or track your files. Ideal for confidential documents and certificates.</p>`,
+          privacy: `<h2>Privacy Policy</h2><p>At Smart Soft Technology, privacy is our priority. All operations run purely client-side.</p>`,
+          terms: `<h2>Terms of Service</h2><p>You agree to use this tool for legal purposes only. Unauthorized reproduction of copyrighted content is prohibited.</p>`,
+          contact: `<h2>Contact Us</h2><form class="contact-form" onsubmit="event.preventDefault(); alert('Sent!');"><input type="text" placeholder="Full Name" required><input type="email" placeholder="Email" required><textarea rows="4" placeholder="Your Message..." required></textarea><button type="submit">Send</button></form>`
+        },
+        fr: {
+          dir: 'ltr',
+          navHome: 'Accueil', navArticles: 'Articles', navPrivacy: 'Confidentialité', navTerms: 'Conditions', navContact: 'Contact',
+          toolTitle: '📄 Convertisseur PDF en Word & TXT', uploadText: 'Glissez-déposez le PDF ici', uploadSubtext: 'ou cliquez pour choisir (Max 10 Mo)',
+          fmtDocx: '📝 Word (DOCX)', fmtTxt: '📃 Texte Brut (TXT)', convertBtn: '🔄 Convertir le fichier', progressText: 'Traitement en cours...',
+          previewTitle: '📋 Aperçu du texte extrait:', downloadBtn: '⬇️ Télécharger le fichier', footer: '© 2026 Smart Soft Technology. Tous droits réservés.',
+          errValid: 'Veuillez choisir un fichier PDF valide.', errSize: 'Fichier trop volumineux. Max 10 Mo.', errNoText: 'Aucun texte extrait.',
+          seo: `<h2>📘 Comment ça marche?</h2><p>La conversion est exécutée localement dans votre navigateur.</p>`,
+          privacy: `<h2>Politique de Confidentialité</h2><p>Vos fichiers ne quittent jamais votre machine.</p>`,
+          terms: `<h2>Conditions d'utilisation</h2><p>Usage personnel et légal uniquement.</p>`,
+          contact: `<h2>Contactez-nous</h2><form class="contact-form" onsubmit="event.preventDefault(); alert('Envoyé!');"><input type="text" placeholder="Nom" required><input type="email" placeholder="Email" required><textarea rows="4" placeholder="Message" required></textarea><button type="submit">Envoyer</button></form>`
+        },
+        es: {
+          dir: 'ltr',
+          navHome: 'Inicio', navArticles: 'Artículos', navPrivacy: 'Privacidad', navTerms: 'Términos', navContact: 'Contacto',
+          toolTitle: '📄 Convertidor de PDF a Word y TXT', uploadText: 'Arrastra y suelta el PDF aquí', uploadSubtext: 'o haz clic para seleccionar (Máx 10MB)',
+          fmtDocx: '📝 Word (DOCX)', fmtTxt: '📃 Texto Plano (TXT)', convertBtn: '🔄 Convertir Archivo', progressText: 'Procesando...',
+          previewTitle: '📋 Vista previa del texto:', downloadBtn: '⬇️ Descargar Archivo', footer: '© 2026 Smart Soft Technology. Reservados todos los derechos.',
+          errValid: 'Por favor, seleccione un PDF válido.', errSize: 'El archivo es demasiado grande. Máx 10MB.', errNoText: 'No se encontró texto en el archivo.',
+          seo: `<h2>📘 ¿Cómo funciona?</h2><p>El proceso se realiza localmente en tu navegador para una seguridad absoluta.</p>`,
+          privacy: `<h2>Privacidad</h2><p>No subimos tus archivos a ningún servidor.</p>`,
+          terms: `<h2>Términos</h2><p>Uso exclusivo para fines legales y educativos.</p>`,
+          contact: `<h2>Contacto</h2><form class="contact-form" onsubmit="event.preventDefault(); alert('Enviado!');"><input type="text" placeholder="Nombre" required><input type="email" placeholder="Email" required><textarea rows="4" placeholder="Mensaje" required></textarea><button type="submit">Enviar</button></form>`
+        },
+        de: {
+          dir: 'ltr',
+          navHome: 'Startseite', navArticles: 'Artikel', navPrivacy: 'Datenschutz', navTerms: 'Bedingungen', navContact: 'Kontakt',
+          toolTitle: '📄 PDF in Word & TXT Umwandeln', uploadText: 'PDF hierher ziehen oder ablegen', uploadSubtext: 'oder klicken (Max 10MB)',
+          fmtDocx: '📝 Word (DOCX)', fmtTxt: '📃 Textdatei (TXT)', convertBtn: '🔄 Datei Konvertieren', progressText: 'Verarbeitung...',
+          previewTitle: '📋 Textvorschau:', downloadBtn: '⬇️ Datei Herunterladen', footer: '© 2026 Smart Soft Technology. Alle Rechte vorbehalten.',
+          errValid: 'Bitte wählen Sie eine gültige PDF-Datei.', errSize: 'Datei zu groß. Maximal 10MB.', errNoText: 'Kein lesbarer Text gefunden.',
+          seo: `<h2>📘 Wie funktioniert es?</h2><p>Die Konvertierung erfolgt direkt im Browser.</p>`,
+          privacy: `<h2>Datenschutz</h2><p>Dateien werden niemals auf Server hochgeladen.</p>`,
+          terms: `<h2>Nutzungsbedingungen</h2><p>Nur für den legalen Gebrauch bestimmt.</p>`,
+          contact: `<h2>Kontakt</h2><form class="contact-form" onsubmit="event.preventDefault(); alert('Gesendet!');"><input type="text" placeholder="Name" required><input type="email" placeholder="Email" required><textarea rows="4" placeholder="Nachricht" required></textarea><button type="submit">Absenden</button></form>`
+        }
+      };
+
+      let currentLang = 'ar';
+
+      // دالة تغيير اللغة الشاملة
+      function updateLanguage(lang) {
+        currentLang = lang;
+        const dict = languages[lang];
+        
+        document.documentElement.lang = lang;
+        document.documentElement.dir = dict.dir;
+        document.body.style.direction = dict.dir;
+
+        // ترجمة العناصر الثابتة عبر الـ dataset i18n
+        document.querySelectorAll('[data-i18n]').forEach(el => {
+          const key = el.getAttribute('data-i18n');
+          if (dict[key]) el.textContent = dict[key];
+        });
+
+        // تحديث كتل النصوص الكاملة
+        document.getElementById('seoContent').innerHTML = dict.seo;
+        document.getElementById('privacyPage').innerHTML = dict.privacy;
+        document.getElementById('termsPage').innerHTML = dict.terms;
+        document.getElementById('contactPage').innerHTML = dict.contact;
+        document.getElementById('footerText').textContent = dict.footer;
+
+        // تحديث اتجاه المعاينة بصورة متوافقة
+        document.getElementById('textPreview').style.direction = dict.dir;
+        document.getElementById('textPreview').style.textAlign = dict.dir === 'rtl' ? 'right' : 'left';
+      }
+
+      const langSelector = document.getElementById('langSelector');
+      langSelector.addEventListener('change', (e) => updateLanguage(e.target.value));
+
+      // عناصر الـ DOM الأساسية
       const uploadArea = document.getElementById('uploadArea');
       const fileInput = document.getElementById('fileInput');
       const fileInfo = document.getElementById('fileInfo');
@@ -613,21 +680,12 @@
       document.querySelector('.logo').addEventListener('click', showMain);
 
       uploadArea.addEventListener('click', () => fileInput.click());
-      
-      uploadArea.addEventListener('dragover', (e) => {
-        e.preventDefault();
-        uploadArea.classList.add('drag-over');
-      });
-      
-      uploadArea.addEventListener('dragleave', () => {
-        uploadArea.classList.remove('drag-over');
-      });
-      
+      uploadArea.addEventListener('dragover', (e) => { e.preventDefault(); uploadArea.classList.add('drag-over'); });
+      uploadArea.addEventListener('dragleave', () => uploadArea.classList.remove('drag-over'));
       uploadArea.addEventListener('drop', (e) => {
         e.preventDefault();
         uploadArea.classList.remove('drag-over');
-        const files = e.dataTransfer.files;
-        if (files.length > 0) handleFile(files[0]);
+        if (e.dataTransfer.files.length > 0) handleFile(e.dataTransfer.files[0]);
       });
 
       fileInput.addEventListener('change', (e) => {
@@ -636,16 +694,16 @@
 
       function handleFile(file) {
         if (file.type !== 'application/pdf') {
-          showError('يرجى اختيار ملف PDF صالح.');
+          showError(languages[currentLang].errValid);
           return;
         }
         if (file.size > 10 * 1024 * 1024) {
-          showError('حجم الملف كبير جداً. الحد الأقصى هو 10 ميجابايت.');
+          showError(languages[currentLang].errSize);
           return;
         }
         selectedFile = file;
         fileName.textContent = file.name;
-        fileSize.textContent = formatFileSize(file.size);
+        fileSize.textContent = (file.size / 1024).toFixed(1) + ' KB';
         fileInfo.classList.add('show');
         convertBtn.disabled = false;
         errorMsg.style.display = 'none';
@@ -661,12 +719,6 @@
         errorMsg.style.display = 'none';
       });
 
-      function formatFileSize(bytes) {
-        if (bytes < 1024) return bytes + ' B';
-        if (bytes < 1024 * 1024) return (bytes / 1024).toFixed(1) + ' KB';
-        return (bytes / (1024 * 1024)).toFixed(1) + ' MB';
-      }
-
       formatBtns.forEach(btn => {
         btn.addEventListener('click', () => {
           formatBtns.forEach(b => b.classList.remove('selected'));
@@ -679,18 +731,15 @@
 
       async function convertPDF() {
         if (!selectedFile) return;
-
         errorMsg.style.display = 'none';
         resultArea.style.display = 'none';
         progressContainer.style.display = 'block';
         progressFill.style.width = '0%';
-        progressText.textContent = 'جاري قراءة الملف...';
         convertBtn.disabled = true;
 
         try {
           const arrayBuffer = await selectedFile.arrayBuffer();
           progressFill.style.width = '30%';
-          progressText.textContent = 'جاري استخراج النص...';
 
           const pdf = await pdfjsLib.getDocument({ data: arrayBuffer }).promise;
           let fullText = '';
@@ -699,7 +748,6 @@
             const page = await pdf.getPage(i);
             const content = await page.getTextContent();
             
-            // تحسين معالجة الأسطر وترتيبها للغة العربية والإنجليزية بدقة
             let lastY, textItems = [];
             for (let item of content.items) {
               if (lastY === undefined || Math.abs(item.transform[5] - lastY) < 5) {
@@ -710,23 +758,16 @@
               }
               lastY = item.transform[5];
             }
-            if (textItems.length > 0) {
-              fullText += textItems.join(' ') + '\n';
-            }
+            if (textItems.length > 0) fullText += textItems.join(' ') + '\n';
             fullText += '\n';
             
-            const percent = 30 + (i / pdf.numPages) * 40;
-            progressFill.style.width = percent + '%';
+            progressFill.style.width = (30 + (i / pdf.numPages) * 40) + '%';
           }
 
           extractedText = fullText.trim();
-          
-          if (!extractedText) {
-            throw new Error('لم يتم العثور على نص قابل للقراءة. قد يكون الملف ممسوحاً ضوئياً كلياً أو يحتوي على صور فقط.');
-          }
+          if (!extractedText) throw new Error(languages[currentLang].errNoText);
 
-          progressFill.style.width = '70%';
-          progressText.textContent = 'جاري إنشاء الملف الجديد...';
+          progressFill.style.width = '80%';
 
           if (selectedFormat === 'txt') {
             convertedBlob = new Blob([extractedText], { type: 'text/plain;charset=utf-8' });
@@ -735,37 +776,37 @@
           }
 
           progressFill.style.width = '100%';
-          progressText.textContent = 'اكتمل التحويل بنجاح!';
-          
-          textPreview.textContent = extractedText.substring(0, 2000) + (extractedText.length > 2000 ? '\n\n... (تم اقتطاع المعاينة للعرض فقط)' : '');
+          textPreview.textContent = extractedText.substring(0, 2000) + (extractedText.length > 2000 ? '\n\n...' : '');
           resultArea.style.display = 'block';
           
-          setTimeout(() => {
-            progressContainer.style.display = 'none';
-          }, 1500);
-
+          setTimeout(() => { progressContainer.style.display = 'none'; }, 1200);
         } catch (err) {
-          showError('خطأ أثناء معالجة الملف: ' + err.message);
+          showError(err.message);
           progressContainer.style.display = 'none';
         } finally {
           convertBtn.disabled = false;
         }
       }
 
-      // دالة محسنة لإنشاء مستند Word يدعم الاتجاه العربي بالكامل (RTL)
+      // 🔥 الإصلاح الرئيسي هنا لاستدعاء مكتبة docx عبر كائن الـ window مباشرة لتجنب كود الخطأ الأحمر
       async function createDocx(text) {
-        const { Document, Packer, Paragraph, TextRun, AlignmentType } = docx;
+        const docxInstance = window.docx;
+        if (!docxInstance) {
+          throw new Error("Docx library not loaded correctly.");
+        }
+        
+        const { Document, Packer, Paragraph, TextRun, AlignmentType } = docxInstance;
         
         const paragraphs = text.split('\n').map(line => {
           return new Paragraph({
-            alignment: AlignmentType.RIGHT, // محاذاة النص لليمين
-            bidirectional: true,             // تفعيل خاصية القراءة الثنائية للغة العربية
+            alignment: currentLang === 'ar' ? AlignmentType.RIGHT : AlignmentType.LEFT,
+            bidirectional: currentLang === 'ar',
             children: [
               new TextRun({
                 text: line || ' ',
                 font: 'Arial',
-                size: 26,
-                rightToLeft: true           // إجبار الحروف وعلامات الترقيم على الاتجاه العربي
+                size: 24,
+                rightToLeft: currentLang === 'ar'
               }),
             ],
             spacing: { after: 120 },
@@ -784,14 +825,10 @@
 
       downloadBtn.addEventListener('click', () => {
         if (!convertedBlob) return;
-        
         const extension = selectedFormat === 'docx' ? 'docx' : 'txt';
-        const mimeType = selectedFormat === 'docx' 
-          ? 'application/vnd.openxmlformats-officedocument.wordprocessingml.document'
-          : 'text/plain';
-        
-        const outputName = selectedFile.name.replace(/\.pdf$/i, '') + '_SmartSoft.' + extension;
-        saveAs(new Blob([convertedBlob], { type: mimeType }), outputName);
+        const mimeType = selectedFormat === 'docx' ? 'application/vnd.openxmlformats-officedocument.wordprocessingml.document' : 'text/plain';
+        const outName = selectedFile.name.replace(/\.pdf$/i, '') + '_SmartSoft.' + extension;
+        saveAs(new Blob([convertedBlob], { type: mimeType }), outName);
       });
 
       function showError(msg) {
@@ -799,15 +836,10 @@
         errorMsg.style.display = 'block';
       }
 
-      document.getElementById('contactForm')?.addEventListener('submit', (e) => {
-        e.preventDefault();
-        alert('شكراً لتواصلك معنا! تم إرسال رسالتك بنجاح.');
-        e.target.reset();
-      });
-
+      // تشغيل الحالة الافتراضية
+      updateLanguage('ar');
       showMain();
     })();
   </script>
 </body>
 </html>
-
